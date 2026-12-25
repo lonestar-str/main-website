@@ -7,7 +7,7 @@ import { Home, Menu, X } from 'lucide-react';
 const navLinks = [
   { label: 'Properties', href: '/properties' },
   { label: 'Corporate Housing', href: '/corporate' },
-  { label: 'List Your Property', href: '/list-property' },
+  { label: 'List Your Property', href: '/list-your-property' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -34,7 +34,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2" aria-label="logo">
               <Home className="h-5 w-5 text-[#c9a84c]" aria-hidden="true" />
               <span className="font-display text-xl font-bold text-[#c9a84c]">
-                Abbas &amp; Partners
+                Vivanta Homes
               </span>
             </div>
           </Link>
@@ -54,7 +54,7 @@ export default function Navbar() {
               href="/properties"
               className="rounded-md bg-[#c9a84c] px-4 py-2 text-sm font-semibold text-[#1a2b4a] transition-colors hover:bg-[#d4b96a]"
             >
-              Book Now
+              Browse Properties
             </Link>
           </div>
 
@@ -92,7 +92,7 @@ export default function Navbar() {
               className="mt-2 rounded-md bg-[#c9a84c] px-4 py-2 text-center text-sm font-semibold text-[#1a2b4a] transition-colors hover:bg-[#d4b96a]"
               onClick={() => setMenuOpen(false)}
             >
-              Book Now
+              Browse Properties
             </Link>
           </div>
         </div>

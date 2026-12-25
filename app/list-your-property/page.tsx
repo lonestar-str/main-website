@@ -5,13 +5,13 @@ import InquiryForm from '@/components/InquiryForm';
 export const metadata: Metadata = {
   title: 'List Your Property',
   description:
-    'Partner with Abbas & Partners to list your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
+    'Partner with Vivanta Homes to list your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
 };
 
 const stats = [
   { number: '13', label: 'Properties Managed' },
   { number: '5', label: 'Texas Cities' },
-  { number: '3', label: 'Major Platforms' },
+  { number: '2', label: 'Major Platforms' },
   { number: 'Thousands', label: 'of Guests Served' },
 ];
 
@@ -19,7 +19,7 @@ const whyPartner = [
   {
     icon: TrendingUp,
     heading: 'More Bookings',
-    body: 'Listed on Airbnb, VRBO, and Booking.com simultaneously, maximizing your property exposure.',
+    body: 'Listed on Airbnb and VRBO simultaneously, maximizing your property exposure.',
   },
   {
     icon: Zap,
@@ -49,7 +49,7 @@ export default function ListYourPropertyPage() {
       <section className="bg-gradient-to-br from-[#c9a84c] to-[#1a2b4a] py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
-            Partner With Us — List Your Texas Property
+            Partner With Us: List Your Texas Property
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
             Professional management that keeps your property booked, your guests happy, and your
@@ -124,6 +124,7 @@ export default function ListYourPropertyPage() {
             Submit Your Property
           </h2>
           <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-md">
+            <p className="text-sm text-gray-600 mb-6">Fill out the form below and we will get back to you within 24 hours.</p>
             <InquiryForm type="list-property" />
           </div>
         </div>

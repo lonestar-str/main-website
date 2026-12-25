@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { MapPin, BedDouble, Bath, Users, Home, Check } from 'lucide-react';
 import { properties, getPropertyBySlug } from '@/lib/properties';
 import InquiryForm from '@/components/InquiryForm';
+import PhotoGallery from '@/components/PhotoGallery';
 
 // ── Static generation ─────────────────────────────────────────────────────────
 
@@ -23,10 +24,10 @@ export async function generateMetadata({
   if (!property) return {};
 
   return {
-    title: `${property.name} — ${property.city}`,
+    title: `${property.name} | ${property.city}`,
     description: property.description,
     openGraph: {
-      title: `${property.name} — ${property.city}, TX`,
+      title: `${property.name} | ${property.city}, TX`,
       description: property.description,
       images: [{ url: property.images[0], alt: property.name }],
     },
@@ -57,9 +58,6 @@ export default async function PropertyDetailPage({
     description,
     amenities,
     images,
-    airbnbUrl,
-    vrboUrl,
-    bookingUrl,
   } = property;
 
   const typeLabel =
@@ -98,38 +96,35 @@ export default async function PropertyDetailPage({
 
       <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
 
-        {/* ── Section 1: Photo Gallery ───────────────────────────────────── */}
-        <div className="mb-10 overflow-hidden rounded-2xl">
-          {/* Hero image */}
-          <div className="relative h-72 w-full sm:h-96">
-            <Image
-              src={images[0]}
-              alt={`${name} — main photo`}
-              fill
-              className="object-cover"
-              priority
-              unoptimized
-            />
-          </div>
-
-          {/* Two smaller images */}
-          {images.length > 1 && (
+        {/* ── Photo Gallery ──────────────────────────────────────────────── */}
+        {property.photoCategories ? (
+          <PhotoGallery
+            name={name}
+            heroImage={property.images[0]}
+            categories={[
+              { label: 'Exterior', icon: '🏠', photos: property.photoCategories.exterior ?? [] },
+              { label: 'Kitchen', icon: '🍳', photos: property.photoCategories.kitchen ?? [] },
+              { label: 'Living Area', icon: '🛋️', photos: property.photoCategories.living ?? [] },
+              { label: 'Dining', icon: '🪑', photos: property.photoCategories.dining ?? [] },
+              { label: 'Bedrooms', icon: '🛏️', photos: property.photoCategories.bedrooms ?? [] },
+              { label: 'Bathrooms', icon: '🚿', photos: property.photoCategories.bathrooms ?? [] },
+              { label: 'Other', icon: '📷', photos: property.photoCategories.other ?? [] },
+            ].filter(c => c.photos.length > 0)}
+          />
+        ) : (
+          <div className="mb-10 overflow-hidden rounded-2xl">
+            <div className="relative h-72 w-full sm:h-96">
+              <Image src={images[0]} alt={`${name} main photo`} fill className="object-cover" priority unoptimized />
+            </div>
             <div className="mt-1 grid grid-cols-2 gap-1">
               {images.slice(1, 3).map((src, i) => (
                 <div key={i} className="relative h-44 w-full sm:h-56">
-                  <Image
-                    src={src}
-                    alt={`${name} — photo ${i + 2}`}
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
+                  <Image src={src} alt={`${name} photo ${i + 2}`} fill className="object-cover" unoptimized />
                 </div>
               ))}
             </div>
-          )}
-        </div>
-        <p className="mb-8 text-xs text-gray-400">Photos: Placeholder images</p>
+          </div>
+        )}
 
         {/* ── Section 2: Property Header ─────────────────────────────────── */}
         <div className="mb-8">
@@ -193,45 +188,25 @@ export default async function PropertyDetailPage({
           </div>
         </div>
 
-        {/* ── Section 5: Book on Platforms ──────────────────────────────── */}
-        <div className="mb-10">
-          <h2 className="font-display mb-4 text-xl font-semibold text-[#1a2b4a]">Available On</h2>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={airbnbUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: '#FF5A5F' }}
-            >
-              Book on Airbnb
-            </a>
-            <a
-              href={vrboUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: '#3D6EC9' }}
-            >
-              Book on VRBO
-            </a>
-            <a
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: '#003580' }}
-            >
-              Book on Booking.com
-            </a>
-          </div>
-          <p className="mt-3 text-sm text-gray-400">
-            💳 Direct booking coming soon — stay tuned!
+        {/* ── Section 5: Book / Inquire ─────────────────────────────────── */}
+        <div className="mb-10 rounded-2xl bg-[#1a2b4a] p-6 text-center">
+          <h2 className="font-display mb-2 text-xl font-bold text-white">
+            Interested in this property?
+          </h2>
+          <p className="mb-4 text-sm text-white/70">
+            Send us an inquiry below and we will get back to you within a few hours.
           </p>
+          <a
+            href="#inquiry"
+            className="inline-block rounded-lg px-6 py-3 text-sm font-bold transition-colors"
+            style={{ backgroundColor: '#c9a84c', color: '#1a2b4a' }}
+          >
+            Send an Inquiry
+          </a>
         </div>
 
         {/* ── Section 6: Inquiry Form ────────────────────────────────────── */}
-        <div className="rounded-2xl border border-[#1a2b4a]/10 bg-[#f8f7f2] p-6 sm:p-8">
+        <div id="inquiry" className="rounded-2xl border border-[#1a2b4a]/10 bg-[#f8f7f2] p-6 sm:p-8">
           <h2 className="font-display mb-5 text-xl font-semibold text-[#1a2b4a]">
             Send an Inquiry
           </h2>

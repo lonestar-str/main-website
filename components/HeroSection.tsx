@@ -20,7 +20,7 @@ export default function HeroSection() {
       className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden"
       style={{
         backgroundImage:
-          'url(https://source.unsplash.com/1920x1080/?luxury,house,texas)',
+          'url(https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&h=1080&fit=crop)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
@@ -44,8 +44,8 @@ export default function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base text-white/80 sm:text-lg">
-          Fully managed properties in Houston, Katy, Rosenberg, Sugar Land &amp; Fulshear —
-          available on Airbnb, VRBO, and Booking.com
+          Fully managed properties in Houston, Katy, Rosenberg, Sugar Land &amp; Fulshear,
+          available on Airbnb and VRBO
         </p>
 
         {/* Filter bar */}

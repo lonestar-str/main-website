@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Shield, Globe, Headphones } from 'lucide-react';
+import { Shield, Globe, Headphones, BedDouble, Building2, Home } from 'lucide-react';
 import HeroSection from '@/components/HeroSection';
 import PropertyCard from '@/components/PropertyCard';
 import { getFeaturedProperties } from '@/lib/properties';
@@ -8,13 +8,13 @@ import { getFeaturedProperties } from '@/lib/properties';
 export const metadata: Metadata = {
   title: 'Premium Short-Term Rentals Across Greater Houston',
   description:
-    'Abbas & Partners manages 13+ premium short-term rental properties across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Book directly or find us on Airbnb, VRBO, and Booking.com.',
+    'Vivanta Homes manages 13+ premium short-term rental properties across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Find us on Airbnb and VRBO.',
 };
 
 const stats = [
   { number: '13+', label: 'Properties' },
   { number: '5', label: 'Texas Cities' },
-  { number: '3', label: 'Booking Platforms' },
+  { number: '2', label: 'Platforms' },
   { number: '50+', label: 'Happy Guests' },
 ];
 
@@ -27,7 +27,7 @@ const whyCards = [
   {
     icon: Globe,
     heading: 'Multiple Platforms',
-    body: 'Find our properties on Airbnb, VRBO, and Booking.com for flexible booking.',
+    body: 'Find our properties on Airbnb and VRBO for flexible booking.',
   },
   {
     icon: Headphones,
@@ -53,7 +53,65 @@ export default function HomePage() {
       {/* 1. HERO */}
       <HeroSection />
 
-      {/* 2. STATS BAR */}
+      {/* 2. WHO ARE YOU — 3 clear paths */}
+      <section className="bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-2 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
+            What brings you here?
+          </h2>
+          <p className="mb-10 text-center text-gray-500 text-sm">Pick your path and we will take care of the rest.</p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+
+            {/* Guest */}
+            <Link href="/properties" className="group relative overflow-hidden rounded-2xl border-2 border-transparent bg-[#f8f7f2] p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a84c] hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1a2b4a]">
+                <BedDouble className="h-7 w-7 text-[#c9a84c]" />
+              </div>
+              <h3 className="font-display mb-2 text-xl font-bold text-[#1a2b4a]">I am a Guest</h3>
+              <p className="text-sm leading-relaxed text-gray-500">Looking for a place to stay in Houston, Katy, or surrounding areas.</p>
+              <div
+                className="mt-5 inline-block rounded-lg px-5 py-2 text-sm font-semibold transition-colors"
+                style={{ backgroundColor: '#1a2b4a', color: '#c9a84c' }}
+              >
+                Browse Properties
+              </div>
+            </Link>
+
+            {/* Corporate */}
+            <Link href="/corporate" className="group relative overflow-hidden rounded-2xl border-2 border-transparent bg-[#1a2b4a] p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a84c] hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#c9a84c]">
+                <Building2 className="h-7 w-7 text-[#1a2b4a]" />
+              </div>
+              <h3 className="font-display mb-2 text-xl font-bold text-white">I need Corporate Housing</h3>
+              <p className="text-sm leading-relaxed text-white/70">Housing for your team or employees on short or extended stays.</p>
+              <div
+                className="mt-5 inline-block rounded-lg px-5 py-2 text-sm font-semibold transition-colors"
+                style={{ backgroundColor: '#c9a84c', color: '#1a2b4a' }}
+              >
+                Get Corporate Rates
+              </div>
+            </Link>
+
+            {/* Property Owner */}
+            <Link href="/list-your-property" className="group relative overflow-hidden rounded-2xl border-2 border-transparent bg-[#f8f7f2] p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a84c] hover:shadow-lg">
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1a2b4a]">
+                <Home className="h-7 w-7 text-[#c9a84c]" />
+              </div>
+              <h3 className="font-display mb-2 text-xl font-bold text-[#1a2b4a]">I own a Property</h3>
+              <p className="text-sm leading-relaxed text-gray-500">Want us to manage and list your property across all major platforms.</p>
+              <div
+                className="mt-5 inline-block rounded-lg px-5 py-2 text-sm font-semibold transition-colors"
+                style={{ backgroundColor: '#1a2b4a', color: '#c9a84c' }}
+              >
+                List Your Property
+              </div>
+            </Link>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 3. STATS BAR */}
       <section className="bg-[#1a2b4a] py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -67,7 +125,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. FEATURED PROPERTIES */}
+      {/* 4. FEATURED PROPERTIES */}
       <section className="bg-gray-50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-10 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
@@ -81,7 +139,8 @@ export default function HomePage() {
           <div className="mt-12 text-center">
             <Link
               href="/properties"
-              className="inline-block rounded-md bg-[#1a2b4a] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#243660]"
+              className="inline-block rounded-md bg-[#1a2b4a] px-8 py-3 text-sm font-bold transition-colors hover:bg-[#243660]"
+              style={{ color: '#c9a84c' }}
             >
               View All Properties
             </Link>
@@ -152,7 +211,7 @@ export default function HomePage() {
             </h2>
             <p className="mb-8 text-base leading-relaxed text-gray-700">
               Join our growing portfolio of 13+ managed properties across Greater Houston. We handle
-              everything — from listing to guest communication to maintenance.
+              everything: listing, guest communication, and maintenance.
             </p>
             <div className="mb-10 flex flex-wrap justify-center gap-3">
               {listBenefits.map((pill) => (
@@ -166,7 +225,8 @@ export default function HomePage() {
             </div>
             <Link
               href="/list-your-property"
-              className="inline-block rounded-md bg-[#1a2b4a] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#243660]"
+              className="inline-block rounded-md bg-[#1a2b4a] px-8 py-3 text-sm font-bold transition-colors hover:bg-[#243660]"
+              style={{ color: '#c9a84c' }}
             >
               Learn More
             </Link>
@@ -192,12 +252,6 @@ export default function HomePage() {
               style={{ backgroundColor: '#3D6EC9' }}
             >
               VRBO
-            </span>
-            <span
-              className="rounded-xl px-8 py-4 text-lg font-bold text-white shadow-md"
-              style={{ backgroundColor: '#003580' }}
-            >
-              Booking.com
             </span>
           </div>
           <p className="mt-8 text-center text-sm text-gray-500">

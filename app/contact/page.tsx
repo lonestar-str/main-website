@@ -3,9 +3,9 @@ import { Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import InquiryForm from '@/components/InquiryForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
+  title: 'Contact Us | LoneStar STR',
   description:
-    'Get in touch with Abbas & Partners. We manage short-term rentals across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Call, email, or message us on WhatsApp.',
+    'Get in touch with LoneStar STR. We manage short-term rentals across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Call, email, or message us on WhatsApp.',
 };
 
 const cities = ['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Fulshear'];
@@ -20,7 +20,7 @@ export default function ContactPage() {
             Get In Touch
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-gray-600">
-            We typically respond within a few hours. Reach us by phone, email, or WhatsApp —
+            We typically respond within a few hours. Reach us by phone, email, or WhatsApp,
             whichever is easiest for you.
           </p>
         </div>
@@ -41,10 +41,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Phone</p>
                     <a
-                      href="tel:+17130000000"
+                      href="tel:+18326846146"
                       className="text-sm font-medium text-[#1a2b4a] hover:text-[#c9a84c]"
                     >
-                      +1 (713) 000-0000
+                      +1 (832) 684-6146
                     </a>
                   </div>
                 </li>
@@ -55,10 +55,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Email</p>
                     <a
-                      href="mailto:info@abbaspartners.com"
+                      href="mailto:aaa110.lofts@gmail.com"
                       className="text-sm font-medium text-[#1a2b4a] hover:text-[#c9a84c]"
                     >
-                      info@abbaspartners.com
+                      aaa110.lofts@gmail.com
                     </a>
                   </div>
                 </li>
@@ -69,13 +69,13 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">WhatsApp</p>
                     <a
-                      href="https://wa.me/17130000000"
+                      href="https://wa.me/18326846146"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-1 inline-flex items-center gap-2 rounded-md bg-green-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-green-600"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      WhatsApp: +1 (713) 000-0000
+                      WhatsApp: +1 (832) 684-6146
                     </a>
                   </div>
                 </li>

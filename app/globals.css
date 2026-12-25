@@ -1,48 +1,31 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  /* Colors */
-  --color-navy: #1a2b4a;
-  --color-navy-light: #243660;
-  --color-navy-dark: #111d33;
-  --color-gold: #c9a84c;
-  --color-gold-light: #d4b96a;
-  --color-gold-dark: #a8882d;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-  /* Fonts */
-  --font-sans: var(--font-inter), sans-serif;
-  --font-display: var(--font-playfair-display), serif;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  body {
+    background-color: #ffffff;
+    color: #1a2b4a;
+    line-height: 1.6;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  h1, h2, h3, h4, h5, h6 {
+    color: #1a2b4a;
+    line-height: 1.2;
+  }
 
-body {
-  background-color: #ffffff;
-  color: #1a2b4a;
-  font-family: var(--font-sans);
-  line-height: 1.6;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
-  color: #1a2b4a;
-  line-height: 1.2;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }

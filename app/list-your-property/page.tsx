@@ -3,13 +3,13 @@ import { TrendingUp, Zap, Star, CheckCircle } from 'lucide-react';
 import InquiryForm from '@/components/InquiryForm';
 
 export const metadata: Metadata = {
-  title: 'List Your Property',
+  title: 'List Your Property | LoneStar STR',
   description:
-    'Partner with Vivanta Homes to list your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
+    'Partner with LoneStar STR to list your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
 };
 
 const stats = [
-  { number: '13', label: 'Properties Managed' },
+  { number: '14', label: 'Properties Managed' },
   { number: '5', label: 'Texas Cities' },
   { number: '2', label: 'Major Platforms' },
   { number: 'Thousands', label: 'of Guests Served' },
@@ -19,7 +19,7 @@ const whyPartner = [
   {
     icon: TrendingUp,
     heading: 'More Bookings',
-    body: 'Listed on Airbnb and VRBO simultaneously, maximizing your property exposure.',
+    body: 'We handle listings on Airbnb, VRBO, and all major platforms, maximizing bookings and income for property owners.',
   },
   {
     icon: Zap,

@@ -6,7 +6,7 @@ import InquiryForm from '@/components/InquiryForm';
 import { properties } from '@/lib/properties';
 
 export const metadata: Metadata = {
-  title: 'Corporate Housing Solutions',
+  title: 'Corporate Housing Solutions | LoneStar STR',
   description:
     'Flexible furnished corporate housing in Houston, Katy, Rosenberg, Sugar Land, and Fulshear. We provide single-point-of-contact property management for business travelers and corporate teams.',
 };
@@ -15,7 +15,7 @@ const benefits = [
   {
     icon: Calendar,
     heading: 'Flexible Lease Terms',
-    body: 'From short stays to extended corporate leases — we work around your schedule, not ours.',
+    body: 'From short stays to extended corporate leases, we work around your schedule, not ours.',
   },
   {
     icon: Home,
@@ -37,7 +37,7 @@ const benefits = [
 const steps = [
   { number: '01', heading: 'Tell us your requirements', body: 'Share your team size, preferred city, move-in date, and lease duration.' },
   { number: '02', heading: 'We match you with available properties', body: 'We find the best-fit units from our managed portfolio and send you options within 24 hours.' },
-  { number: '03', heading: 'Move in — everything is ready', body: 'Fully furnished, cleaned, and stocked. Your team walks in and gets to work.' },
+  { number: '03', heading: 'Move in, everything is ready', body: 'Fully furnished, cleaned, and stocked. Your team walks in and gets to work.' },
 ];
 
 export default function CorporatePage() {

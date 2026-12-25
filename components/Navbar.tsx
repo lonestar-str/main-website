@@ -34,7 +34,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2" aria-label="logo">
               <Home className="h-5 w-5 text-[#c9a84c]" aria-hidden="true" />
               <span className="font-display text-xl font-bold text-[#c9a84c]">
-                Vivanta Homes
+                LoneStar STR
               </span>
             </div>
           </Link>

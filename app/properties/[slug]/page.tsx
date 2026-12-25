@@ -108,6 +108,7 @@ export default async function PropertyDetailPage({
               { label: 'Dining', icon: '🪑', photos: property.photoCategories.dining ?? [] },
               { label: 'Bedrooms', icon: '🛏️', photos: property.photoCategories.bedrooms ?? [] },
               { label: 'Bathrooms', icon: '🚿', photos: property.photoCategories.bathrooms ?? [] },
+              { label: 'Interior', icon: '🏡', photos: property.photoCategories.interior ?? [] },
               { label: 'Other', icon: '📷', photos: property.photoCategories.other ?? [] },
             ].filter(c => c.photos.length > 0)}
           />
@@ -137,10 +138,10 @@ export default async function PropertyDetailPage({
             {name}
           </h1>
 
-          {/* Address */}
+          {/* Location */}
           <p className="mt-2 flex items-center gap-1.5 text-sm text-gray-500">
             <MapPin className="h-4 w-4 shrink-0 text-[#c9a84c]" aria-hidden="true" />
-            {address}, {city}, {state} {zip}
+            {property.locationHighlight ?? `${city}, ${state}`}
           </p>
 
           {/* Stats row */}

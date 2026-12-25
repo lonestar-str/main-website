@@ -1,0 +1,9 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    "Stock Unsplash hero image — HeroSection.tsx background is hardcoded to a stock Unsplash URL (photo-1613490493576-7fde63acd811). Replace with a real property photo (e.g. /properties/stassenl5.jpg) to satisfy the client's explicit request for an impressive first image.",
+    "prop-007 address duplicates the city — The address field is 'Katy, TX', which renders as 'Katy, TX, Katy, TX 77449' on the detail page. Replace with a neighbourhood descriptor (e.g. 'Near Willow Fork Country Club') to match every other property's format.",
+    "Dead airbnbUrl/vrboUrl required fields — The Property interface declares both as required strings and all 13 entries populate them, but no component reads them. Mark optional or remove to avoid maintenance friction on future property entries."
+  ],
+  "reviewDoc": "c:\\Users\\syedm\\OneDrive\\Desktop\\Propery management\\.agents\\tasks\\site-review.md"
+}

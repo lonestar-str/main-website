@@ -44,8 +44,8 @@ export default function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base text-white/80 sm:text-lg">
-          Fully managed properties in Houston, Katy, Rosenberg, Sugar Land &amp; Fulshear,
-          available on Airbnb and VRBO
+          Professionally managed properties across Houston, Katy, Rosenberg, Sugar Land &amp; Fulshear.
+          Listed on Airbnb and VRBO. Contact us directly for the best experience.
         </p>
 
         {/* Filter bar */}

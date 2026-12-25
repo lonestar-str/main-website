@@ -58,17 +58,21 @@ export default function PropertyCard({ property, featured }: PropertyCardProps) 
       {/* Content */}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-lg font-semibold text-[#1a2b4a]">{name}</h3>
-        <p className="mt-0.5 text-xs text-gray-500">{address}, {city}, TX</p>
+        {property.locationHighlight ? (
+          <p className="mt-0.5 text-xs font-medium text-[#c9a84c]">📍 {property.locationHighlight.split('·')[0].trim()}</p>
+        ) : (
+          <p className="mt-0.5 text-xs text-gray-500">{city}, TX</p>
+        )}
 
         {/* Stats row */}
         <div className="mt-3 flex items-center gap-4 text-sm text-[#1a2b4a]/80">
           <span className="flex items-center gap-1">
             <BedDouble className="h-4 w-4 text-[#c9a84c]" aria-hidden="true" />
-            {bedrooms} {bedrooms === 1 ? 'bed' : 'beds'}
+            {bedrooms} {bedrooms === 1 ? 'Bedroom' : 'Bedrooms'}
           </span>
           <span className="flex items-center gap-1">
             <Bath className="h-4 w-4 text-[#c9a84c]" aria-hidden="true" />
-            {bathrooms} {bathrooms === 1 ? 'bath' : 'baths'}
+            {bathrooms} {bathrooms === 1 ? 'Bathroom' : 'Bathrooms'}
           </span>
           <span className="flex items-center gap-1">
             <Users className="h-4 w-4 text-[#c9a84c]" aria-hidden="true" />
@@ -85,9 +89,10 @@ export default function PropertyCard({ property, featured }: PropertyCardProps) 
         <div className="mt-auto pt-4">
           <Link
             href={`/properties/${slug}`}
-            className="block w-full rounded-md bg-[#1a2b4a] py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#243660]"
+            className="block w-full rounded-md bg-[#1a2b4a] py-2.5 text-center text-sm font-bold transition-colors hover:bg-[#243660]"
+            style={{ color: '#c9a84c' }}
           >
-            View Details
+            View Details →
           </Link>
         </div>
       </div>

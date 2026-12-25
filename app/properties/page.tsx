@@ -3,9 +3,9 @@ import { properties } from '@/lib/properties';
 import PropertiesClient from './PropertiesClient';
 
 export const metadata = {
-  title: 'Browse All Properties in Houston & Texas | Vivanta Homes',
+  title: 'Browse All Properties in Houston & Texas | LoneStar STR',
   description:
-    'Browse 13 short-term rental homes in Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Filter by city and find the perfect property for your stay.',
+    'Browse 14 short-term rental homes in Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Filter by city and find the perfect property for your stay.',
 };
 
 export default function PropertiesPage() {

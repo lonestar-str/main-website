@@ -6,15 +6,15 @@ import PropertyCard from '@/components/PropertyCard';
 import { getFeaturedProperties } from '@/lib/properties';
 
 export const metadata: Metadata = {
-  title: 'Premium Short-Term Rentals Across Greater Houston',
+  title: 'LoneStar STR | Premium Short-Term Rentals Across Greater Houston',
   description:
-    'Vivanta Homes manages 13+ premium short-term rental properties across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Find us on Airbnb and VRBO.',
+    'LoneStar STR manages 14+ premium short-term rental properties across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Find your perfect Texas stay.',
 };
 
 const stats = [
-  { number: '13+', label: 'Properties' },
+  { number: '14+', label: 'Properties' },
   { number: '5', label: 'Texas Cities' },
-  { number: '2', label: 'Platforms' },
+  { number: '3', label: 'Booking Platforms' },
   { number: '50+', label: 'Happy Guests' },
 ];
 
@@ -26,8 +26,8 @@ const whyCards = [
   },
   {
     icon: Globe,
-    heading: 'Multiple Platforms',
-    body: 'Find our properties on Airbnb and VRBO for flexible booking.',
+    heading: 'Direct Booking',
+    body: 'Our properties are professionally listed on Airbnb and VRBO. Contact us directly for personal service and the best rates.',
   },
   {
     icon: Headphones,
@@ -98,7 +98,7 @@ export default function HomePage() {
                 <Home className="h-7 w-7 text-[#c9a84c]" />
               </div>
               <h3 className="font-display mb-2 text-xl font-bold text-[#1a2b4a]">I own a Property</h3>
-              <p className="text-sm leading-relaxed text-gray-500">Want us to manage and list your property across all major platforms.</p>
+              <p className="text-sm leading-relaxed text-gray-500">Want us to manage and list your property with our growing Texas portfolio.</p>
               <div
                 className="mt-5 inline-block rounded-lg px-5 py-2 text-sm font-semibold transition-colors"
                 style={{ backgroundColor: '#1a2b4a', color: '#c9a84c' }}
@@ -234,30 +234,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. PLATFORMS SECTION */}
+      {/* 7. PLATFORMS WE MANAGE ON */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-10 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
-            Find Us On
+          <h2 className="mb-4 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
+            We Manage On All Major Platforms
           </h2>
+          <p className="mb-10 text-center text-sm text-gray-500 mx-auto max-w-xl">
+            Our properties are professionally listed on the top short-term rental platforms, giving you maximum exposure whether you are a guest or a property owner.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <span
-              className="rounded-xl px-8 py-4 text-lg font-bold text-white shadow-md"
-              style={{ backgroundColor: '#FF5A5F' }}
-            >
-              Airbnb
-            </span>
-            <span
-              className="rounded-xl px-8 py-4 text-lg font-bold text-white shadow-md"
-              style={{ backgroundColor: '#3D6EC9' }}
-            >
-              VRBO
-            </span>
+            <span className="rounded-xl px-8 py-4 text-lg font-bold text-white shadow-md" style={{ backgroundColor: '#FF5A5F' }}>Airbnb</span>
+            <span className="rounded-xl px-8 py-4 text-lg font-bold text-white shadow-md" style={{ backgroundColor: '#3D6EC9' }}>VRBO</span>
+            <span className="rounded-xl px-8 py-4 text-lg font-bold text-white shadow-md" style={{ backgroundColor: '#003580' }}>Booking.com</span>
           </div>
           <p className="mt-8 text-center text-sm text-gray-500">
-            Our properties are listed across all major platforms for maximum availability and
-            flexibility.
+            Own a property? We handle everything: listing, guests, maintenance, and income.{' '}
+            <a href="/list-your-property" className="font-semibold text-[#1a2b4a] underline hover:text-[#c9a84c]">Learn more</a>
           </p>
+        </div>
+      </section>
+
+      {/* 8. WHY CONTACT DIRECT */}
+      <section className="bg-gray-50 py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-4 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
+            Why Contact LoneStar STR Directly?
+          </h2>
+          <p className="mb-10 text-center text-sm text-gray-500 mx-auto max-w-xl">
+            We are the team behind every listing. Reach us directly for a personal, faster, and better experience.
+          </p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="rounded-xl bg-white p-6 text-center shadow-sm">
+              <div className="mb-3 text-3xl">💰</div>
+              <h3 className="font-display mb-2 text-lg font-bold text-[#1a2b4a]">Best Rates</h3>
+              <p className="text-sm text-gray-500">No platform fees when you inquire directly with our team.</p>
+            </div>
+            <div className="rounded-xl bg-[#1a2b4a] p-6 text-center shadow-sm">
+              <div className="mb-3 text-3xl">⚡</div>
+              <h3 className="font-display mb-2 text-lg font-bold text-white">Fast Response</h3>
+              <p className="text-sm text-white/70">Call, WhatsApp, or email us and hear back within hours.</p>
+            </div>
+            <div className="rounded-xl bg-white p-6 text-center shadow-sm">
+              <div className="mb-3 text-3xl">🤝</div>
+              <h3 className="font-display mb-2 text-lg font-bold text-[#1a2b4a]">Personal Service</h3>
+              <p className="text-sm text-gray-500">A real person manages your stay or property from start to finish.</p>
+            </div>
+          </div>
         </div>
       </section>
     </>

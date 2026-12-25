@@ -20,7 +20,7 @@ export default function HeroSection() {
       className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden"
       style={{
         backgroundImage:
-          'url(https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&h=1080&fit=crop)',
+          'url(/properties/stassenl5.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

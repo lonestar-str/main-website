@@ -23,8 +23,8 @@ export interface Property {
     outdoor?: string[];
     other?: string[];
   };
-  airbnbUrl: string;
-  vrboUrl: string;
+  airbnbUrl?: string;
+  vrboUrl?: string;
   featured: boolean;
 }
 
@@ -282,7 +282,7 @@ export const properties: Property[] = [
     id: "prop-007",
     slug: "sedgecreek-dr-katy",
     name: "Sedgecreek Estate",
-    address: "Katy, TX",
+    address: "Near Willow Fork Country Club",
     city: "Katy",
     state: "TX",
     zip: "77449",

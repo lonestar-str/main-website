@@ -113,6 +113,10 @@ function PropertyInquiryForm({ propertyName }: { propertyName?: string }) {
     const val = form[field as keyof typeof form];
     if (!val && required.includes(field)) return 'This field is required.';
     if (field === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return 'Enter a valid email.';
+    if (field === 'phone' && val) {
+      const digits = val.replace(/\D/g, '');
+      if (!((digits.length === 10) || (digits.length === 11 && digits[0] === '1'))) return 'Enter a valid US phone number (10 digits).';
+    }
     return undefined;
   }
 
@@ -175,6 +179,10 @@ function CorporateInquiryForm() {
     const val = form[field as keyof typeof form];
     if (!val && required.includes(field)) return 'This field is required.';
     if (field === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return 'Enter a valid email.';
+    if (field === 'phone' && val) {
+      const digits = val.replace(/\D/g, '');
+      if (!((digits.length === 10) || (digits.length === 11 && digits[0] === '1'))) return 'Enter a valid US phone number (10 digits).';
+    }
     return undefined;
   }
 
@@ -238,6 +246,10 @@ function ListPropertyForm() {
     const val = form[field as keyof typeof form];
     if (!val && required.includes(field)) return 'This field is required.';
     if (field === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) return 'Enter a valid email.';
+    if (field === 'phone' && val) {
+      const digits = val.replace(/\D/g, '');
+      if (!((digits.length === 10) || (digits.length === 11 && digits[0] === '1'))) return 'Enter a valid US phone number (10 digits).';
+    }
     return undefined;
   }
 

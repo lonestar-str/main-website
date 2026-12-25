@@ -15,6 +15,41 @@ function inputClass(hasError: boolean) {
   } bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-yellow-600 focus:ring-2 focus:ring-yellow-200`;
 }
 
+function formatPhone(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 10);
+  if (digits.length === 0) return '';
+  if (digits.length <= 3) return `(${digits}`;
+  if (digits.length <= 6) return `(${digits.slice(0,3)}) ${digits.slice(3)}`;
+  return `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6)}`;
+}
+
+function PhoneField({ id, value, error, onChange, onBlur, required = true }: {
+  id: string; value: string; error?: string;
+  onChange: (v: string) => void; onBlur: () => void; required?: boolean;
+}) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    onChange(formatPhone(e.target.value));
+  }
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-wide text-gray-700">
+        Phone {required && <span className="text-red-500">*</span>}
+      </label>
+      <input
+        id={id}
+        type="tel"
+        value={value}
+        onChange={handleChange}
+        onBlur={onBlur}
+        placeholder="(832) 000-0000"
+        maxLength={14}
+        className={inputClass(!!error)}
+      />
+      {error && <p className="text-xs text-red-500">{error}</p>}
+    </div>
+  );
+}
+
 function Field({ id, label, type = 'text', value, error, onChange, onBlur, placeholder, required = true }: {
   id: string; label: string; type?: string; value: string; error?: string;
   onChange: (v: string) => void; onBlur: () => void; placeholder?: string; required?: boolean;
@@ -152,7 +187,7 @@ function PropertyInquiryForm({ propertyName }: { propertyName?: string }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id="name" label="Name" value={form.name} error={getError('name')} onChange={set('name')} onBlur={touch('name')} placeholder="Your full name" />
         <Field id="email" label="Email" type="email" value={form.email} error={getError('email')} onChange={set('email')} onBlur={touch('email')} placeholder="you@example.com" />
-        <Field id="phone" label="Phone" type="tel" value={form.phone} error={getError('phone')} onChange={set('phone')} onBlur={touch('phone')} placeholder="+1 (832) 000-0000" />
+        <PhoneField id="phone" value={form.phone} error={getError('phone')} onChange={set('phone')} onBlur={touch('phone')} />
         <Field id="guests" label="Number of Guests" type="number" value={form.guests} error={getError('guests')} onChange={set('guests')} onBlur={touch('guests')} placeholder="e.g. 4" />
         <Field id="checkIn" label="Check-in Date" type="date" value={form.checkIn} error={getError('checkIn')} onChange={set('checkIn')} onBlur={touch('checkIn')} />
         <Field id="checkOut" label="Check-out Date" type="date" value={form.checkOut} error={getError('checkOut')} onChange={set('checkOut')} onBlur={touch('checkOut')} />
@@ -218,7 +253,7 @@ function CorporateInquiryForm() {
         <Field id="companyName" label="Company Name" value={form.companyName} error={getError('companyName')} onChange={set('companyName')} onBlur={touch('companyName')} placeholder="Acme Corp" />
         <Field id="contactName" label="Contact Name" value={form.contactName} error={getError('contactName')} onChange={set('contactName')} onBlur={touch('contactName')} placeholder="Jane Smith" />
         <Field id="corp-email" label="Email" type="email" value={form.email} error={getError('email')} onChange={set('email')} onBlur={touch('email')} placeholder="jane@acme.com" />
-        <Field id="corp-phone" label="Phone" type="tel" value={form.phone} error={getError('phone')} onChange={set('phone')} onBlur={touch('phone')} placeholder="+1 (832) 000-0000" />
+        <PhoneField id="corp-phone" value={form.phone} error={getError('phone')} onChange={set('phone')} onBlur={touch('phone')} />
         <Field id="unitsNeeded" label="Units Needed" type="number" value={form.unitsNeeded} error={getError('unitsNeeded')} onChange={set('unitsNeeded')} onBlur={touch('unitsNeeded')} placeholder="e.g. 3" />
         <SelectField id="preferredCity" label="Preferred City" value={form.preferredCity} options={CITY_OPTIONS} error={getError('preferredCity')} onChange={set('preferredCity')} onBlur={touch('preferredCity')} />
         <Field id="moveInDate" label="Move-in Date" type="date" value={form.moveInDate} error={getError('moveInDate')} onChange={set('moveInDate')} onBlur={touch('moveInDate')} />
@@ -284,7 +319,7 @@ function ListPropertyForm() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id="lp-name" label="Name" value={form.name} error={getError('name')} onChange={set('name')} onBlur={touch('name')} placeholder="Your full name" />
         <Field id="lp-email" label="Email" type="email" value={form.email} error={getError('email')} onChange={set('email')} onBlur={touch('email')} placeholder="you@example.com" />
-        <Field id="lp-phone" label="Phone" type="tel" value={form.phone} error={getError('phone')} onChange={set('phone')} onBlur={touch('phone')} placeholder="+1 (832) 000-0000" />
+        <PhoneField id="lp-phone" value={form.phone} error={getError('phone')} onChange={set('phone')} onBlur={touch('phone')} />
         <Field id="lp-bedrooms" label="Bedrooms" type="number" value={form.bedrooms} error={getError('bedrooms')} onChange={set('bedrooms')} onBlur={touch('bedrooms')} placeholder="e.g. 3" />
         <div className="sm:col-span-2">
           <Field id="lp-address" label="Property Address" value={form.propertyAddress} error={getError('propertyAddress')} onChange={set('propertyAddress')} onBlur={touch('propertyAddress')} placeholder="123 Main St, Houston, TX 77001" />

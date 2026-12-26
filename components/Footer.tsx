@@ -8,7 +8,7 @@ const quickLinks = [
   { label: 'Contact', href: '/contact' },
 ];
 
-const cities = ['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Fulshear'];
+const cities = ['Houston', 'Katy', 'Rosenberg', 'Sugar Land'];
 
 export default function Footer() {
   return (

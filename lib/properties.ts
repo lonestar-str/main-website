@@ -972,4 +972,4 @@ export function getPropertiesByCity(city: string): Property[] {
   return properties.filter((p) => p.city.toLowerCase() === city.toLowerCase());
 }
 
-export const CITIES = ["Houston", "Katy", "Rosenberg", "Sugar Land", "Fulshear"] as const;
+export const CITIES = ["Houston", "Katy", "Rosenberg", "Sugar Land"] as const;

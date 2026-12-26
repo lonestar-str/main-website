@@ -8,7 +8,7 @@ import { properties } from '@/lib/properties';
 export const metadata: Metadata = {
   title: 'Corporate Housing Solutions | Houston STR',
   description:
-    'Flexible furnished corporate housing in Houston, Katy, Rosenberg, Sugar Land, and Fulshear. We provide single-point-of-contact property management for business travelers and corporate teams.',
+    'Flexible furnished corporate housing in Houston, Katy, Rosenberg, Sugar Land and surrounding areas. We provide single-point-of-contact property management for business travelers and corporate teams.',
 };
 
 const benefits = [

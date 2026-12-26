@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-const CITIES = ['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Fulshear'];
+const CITIES = ['Houston', 'Katy', 'Rosenberg', 'Sugar Land'];
 
 export default function HeroSection() {
   const [city, setCity] = useState('');
@@ -44,7 +44,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base text-white/80 sm:text-lg">
-          Professionally managed properties across Houston, Katy, Rosenberg, Sugar Land &amp; Fulshear.
+          Professionally managed properties across Houston, Katy, Rosenberg, Sugar Land and surrounding areas.
           Listed on Airbnb and VRBO. Contact us directly for the best experience.
         </p>
 

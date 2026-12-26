@@ -16,7 +16,7 @@ const playfairDisplay = Playfair_Display({
 
 export const metadata: Metadata = {
   title: { default: 'Houston STR | Premium Short-Term Rentals in Texas', template: '%s | Houston STR' },
-  description: 'Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Find your perfect stay or list your property with us.',
+  description: 'Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land and surrounding areas. Find your perfect stay or list your property with us.',
   keywords: ['short term rental', 'Houston rental', 'Katy TX rental', 'property management Texas', 'corporate housing Houston'],
   openGraph: { type: 'website', locale: 'en_US', siteName: 'Houston STR' },
 };

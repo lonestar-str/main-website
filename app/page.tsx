@@ -58,7 +58,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-[#c9a84c]">We Cover Greater Houston</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            {['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Fulshear', 'Tomball', 'The Woodlands', 'Pearland', 'Missouri City', 'Richmond'].map(city => (
+            {['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Tomball', 'The Woodlands', 'Pearland', 'Missouri City', 'Richmond'].map(city => (
               <span key={city} className="rounded-full border border-white/20 px-4 py-1.5 text-sm font-medium text-white/80 hover:border-[#c9a84c] hover:text-[#c9a84c] transition-colors">
                 {city}
               </span>

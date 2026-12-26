@@ -106,7 +106,6 @@ const CITY_OPTIONS = [
   { label: 'Katy', value: 'Katy' },
   { label: 'Rosenberg', value: 'Rosenberg' },
   { label: 'Sugar Land', value: 'Sugar Land' },
-  { label: 'Fulshear', value: 'Fulshear' },
 ];
 
 // ── Shared submit button ──────────────────────────────────────────────────────

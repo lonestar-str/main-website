@@ -53,7 +53,7 @@ export default function PropertiesClient({ properties }: PropertiesClientProps) 
           Our Properties
         </h1>
         <p className="mt-2 text-sm text-gray-500">
-          Short-term rentals across Houston, Katy, Rosenberg, Sugar Land, and Fulshear, TX.
+          Short-term rentals across Houston, Katy, Rosenberg, Sugar Land and surrounding areas.
         </p>
       </div>
 

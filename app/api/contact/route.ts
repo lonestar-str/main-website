@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
 function formatUSPhone(phone: string): string {
   const digits = phone.replace(/\D/g, '');
   if (digits.length === 10) return `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6)}`;
@@ -13,81 +15,159 @@ function isValidUSPhone(phone: string): boolean {
   return digits.length === 10 || (digits.length === 11 && digits[0] === '1');
 }
 
-function emailWrapper(title: string, color: string, rows: string): string {
-  return `
-<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:30px 0;">
+function now(): string {
+  return new Date().toLocaleString('en-US', {
+    timeZone: 'America/Chicago',
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+  }) + ' CST';
+}
+
+// ── PDF generator (plain text attachment) ────────────────────────────────────
+
+function buildPDF(title: string, fields: { label: string; value: string }[]): string {
+  const line = '─'.repeat(50);
+  const rows = fields.map(f => `  ${f.label.padEnd(22)} ${f.value || 'Not provided'}`).join('\n');
+  return [
+    'LONESTAR STR',
+    'Premium Short-Term Rental Management',
+    line,
+    title.toUpperCase(),
+    `Generated: ${now()}`,
+    line,
+    rows,
+    line,
+    'LoneStar STR  |  Houston, TX',
+    'Email: aaa110.lofts@gmail.com',
+    'Phone: +1 (832) 684-6146',
+    line,
+  ].join('\n');
+}
+
+// ── HTML email builder ────────────────────────────────────────────────────────
+
+function buildEmail(opts: {
+  title: string;
+  subtitle: string;
+  accentColor: string;
+  emoji: string;
+  fields: { label: string; value: string; highlight?: boolean }[];
+}): string {
+  const { title, subtitle, accentColor, emoji, fields } = opts;
+
+  const rows = fields.map(f => `
+    <tr>
+      <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;">
+        <table width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td width="40%">
+              <p style="margin:0;font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1.5px;">${f.label}</p>
+            </td>
+            <td width="60%">
+              <p style="margin:0;font-size:${f.highlight ? '16px' : '14px'};font-weight:${f.highlight ? '700' : '400'};color:${f.highlight ? accentColor : '#333'};">${f.value || '<span style="color:#bbb;font-style:italic;">Not provided</span>'}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>`).join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${title}</title>
+</head>
+<body style="margin:0;padding:0;background:#f0f2f5;font-family:'Helvetica Neue',Arial,sans-serif;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f0f2f5;padding:40px 20px;">
     <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
-        
-        <!-- Header -->
+      <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
+
+        <!-- TOP BAR -->
         <tr>
-          <td style="background:${color};padding:30px 40px;">
+          <td style="background:${accentColor};padding:6px 32px;border-radius:8px 8px 0 0;">
+            <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.8);letter-spacing:3px;text-transform:uppercase;">LoneStar STR &nbsp;•&nbsp; New Inquiry</p>
+          </td>
+        </tr>
+
+        <!-- HEADER -->
+        <tr>
+          <td style="background:#1a2b4a;padding:32px 32px 24px;">
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td>
-                  <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:2px;">LoneStar STR</p>
-                  <h1 style="margin:8px 0 0;font-size:24px;color:#ffffff;font-weight:700;">${title}</h1>
+                  <p style="margin:0 0 6px;font-size:28px;">${emoji}</p>
+                  <h1 style="margin:0;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${title}</h1>
+                  <p style="margin:8px 0 0;font-size:14px;color:rgba(255,255,255,0.65);">${subtitle}</p>
                 </td>
-                <td align="right">
-                  <div style="width:50px;height:50px;background:rgba(255,255,255,0.2);border-radius:50%;display:inline-block;line-height:50px;text-align:center;font-size:24px;">⭐</div>
+                <td align="right" valign="top">
+                  <div style="background:${accentColor};border-radius:12px;padding:12px 18px;text-align:center;">
+                    <p style="margin:0;font-size:11px;color:#1a2b4a;font-weight:700;text-transform:uppercase;letter-spacing:1px;">Received</p>
+                    <p style="margin:4px 0 0;font-size:12px;color:#1a2b4a;font-weight:600;">${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+                  </div>
                 </td>
               </tr>
             </table>
           </td>
         </tr>
 
-        <!-- Timestamp -->
+        <!-- TIMESTAMP BANNER -->
         <tr>
-          <td style="background:#fafafa;padding:12px 40px;border-bottom:1px solid #eee;">
-            <p style="margin:0;font-size:12px;color:#888;">Received: ${new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'full', timeStyle: 'short' })} CST</p>
+          <td style="background:#243660;padding:10px 32px;">
+            <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.6);">📅 &nbsp;${now()}</p>
           </td>
         </tr>
 
-        <!-- Content -->
+        <!-- BODY -->
         <tr>
-          <td style="padding:30px 40px;">
+          <td style="background:#ffffff;padding:32px;">
             <table width="100%" cellpadding="0" cellspacing="0">
               ${rows}
             </table>
           </td>
         </tr>
 
-        <!-- Footer -->
+        <!-- ACTION BUTTON -->
         <tr>
-          <td style="background:#1a2b4a;padding:20px 40px;">
-            <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.6);text-align:center;">
-              LoneStar STR &nbsp;|&nbsp; Houston, TX &nbsp;|&nbsp; aaa110.lofts@gmail.com &nbsp;|&nbsp; +1 (832) 684-6146
-            </p>
+          <td style="background:#ffffff;padding:0 32px 32px;text-align:center;">
+            <a href="mailto:${fields.find(f => f.label === 'Email')?.value || ''}"
+               style="display:inline-block;background:${accentColor};color:#1a2b4a;font-weight:700;font-size:14px;padding:14px 36px;border-radius:8px;text-decoration:none;">
+              Reply to this Inquiry
+            </a>
+          </td>
+        </tr>
+
+        <!-- DIVIDER -->
+        <tr><td style="background:#ffffff;padding:0 32px;"><hr style="border:none;border-top:1px solid #f0f0f0;margin:0;"></td></tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="background:#1a2b4a;padding:24px 32px;border-radius:0 0 8px 8px;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td>
+                  <p style="margin:0;font-size:14px;font-weight:700;color:${accentColor};">LoneStar STR</p>
+                  <p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.5);">Premium Short-Term Rental Management · Houston, TX</p>
+                </td>
+                <td align="right">
+                  <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.5);">📞 (832) 684-6146</p>
+                  <p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.5);">✉️ aaa110.lofts@gmail.com</p>
+                </td>
+              </tr>
+            </table>
           </td>
         </tr>
 
       </table>
     </td></tr>
   </table>
+
 </body>
 </html>`;
 }
 
-function row(label: string, value: string, highlight = false): string {
-  if (!value || value === 'Not specified') return `
-    <tr>
-      <td style="padding:8px 0;border-bottom:1px solid #f0f0f0;">
-        <p style="margin:0;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px;">${label}</p>
-        <p style="margin:4px 0 0;font-size:14px;color:#aaa;font-style:italic;">Not provided</p>
-      </td>
-    </tr>`;
-  return `
-    <tr>
-      <td style="padding:8px 0;border-bottom:1px solid #f0f0f0;">
-        <p style="margin:0;font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px;">${label}</p>
-        <p style="margin:4px 0 0;font-size:${highlight ? '16px' : '14px'};color:${highlight ? '#1a2b4a' : '#333'};font-weight:${highlight ? '700' : '400'};">${value}</p>
-      </td>
-    </tr>`;
-}
+// ── API Route ─────────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
   try {
@@ -103,48 +183,83 @@ export async function POST(req: NextRequest) {
 
     let subject = '';
     let html = '';
+    let pdfText = '';
+    let pdfName = '';
 
     if (type === 'property') {
-      subject = `New Inquiry${fields.propertyName ? ` — ${fields.propertyName}` : ''} from ${fields.name}`;
-      html = emailWrapper(
-        fields.propertyName ? `Inquiry: ${fields.propertyName}` : 'New Property Inquiry',
-        '#1a2b4a',
-        row('Guest Name', fields.name, true) +
-        row('Email', `<a href="mailto:${fields.email}" style="color:#c9a84c;">${fields.email}</a>`) +
-        row('Phone', `<a href="tel:${fields.phone}" style="color:#c9a84c;">${phone}</a>`) +
-        row('Check-in Date', fields.checkIn) +
-        row('Check-out Date', fields.checkOut) +
-        row('Number of Guests', fields.guests) +
-        row('Message', fields.message || 'None')
-      );
+      subject = `🏠 New Inquiry${fields.propertyName ? ` — ${fields.propertyName}` : ''} from ${fields.name}`;
+
+      const emailFields = [
+        { label: 'Guest Name', value: fields.name, highlight: true },
+        { label: 'Email', value: fields.email },
+        { label: 'Phone', value: phone },
+        { label: 'Property', value: fields.propertyName || 'General Inquiry' },
+        { label: 'Check-in', value: fields.checkIn },
+        { label: 'Check-out', value: fields.checkOut },
+        { label: 'Guests', value: fields.guests ? `${fields.guests} guests` : '' },
+        { label: 'Message', value: fields.message || '' },
+      ];
+
+      html = buildEmail({
+        title: fields.propertyName ? `Inquiry: ${fields.propertyName}` : 'New Property Inquiry',
+        subtitle: `From ${fields.name} · ${phone}`,
+        accentColor: '#c9a84c',
+        emoji: '🏠',
+        fields: emailFields,
+      });
+
+      pdfText = buildPDF('Property Inquiry', emailFields);
+      pdfName = `inquiry-${fields.name?.replace(/\s+/g, '-').toLowerCase()}-${Date.now()}.txt`;
+
     } else if (type === 'corporate') {
-      subject = `Corporate Inquiry from ${fields.companyName} — ${fields.contactName}`;
-      html = emailWrapper(
-        'Corporate Housing Inquiry',
-        '#c9a84c',
-        row('Company', fields.companyName, true) +
-        row('Contact Name', fields.contactName) +
-        row('Email', `<a href="mailto:${fields.email}" style="color:#1a2b4a;">${fields.email}</a>`) +
-        row('Phone', `<a href="tel:${fields.phone}" style="color:#1a2b4a;">${phone}</a>`) +
-        row('Units Needed', fields.unitsNeeded) +
-        row('Preferred City', fields.preferredCity || 'Not specified') +
-        row('Move-in Date', fields.moveInDate) +
-        row('Lease Duration', fields.leaseDuration || 'Not specified') +
-        row('Message', fields.message || 'None')
-      );
+      subject = `🏢 Corporate Inquiry — ${fields.companyName} (${fields.unitsNeeded} units)`;
+
+      const emailFields = [
+        { label: 'Company', value: fields.companyName, highlight: true },
+        { label: 'Contact', value: fields.contactName },
+        { label: 'Email', value: fields.email },
+        { label: 'Phone', value: phone },
+        { label: 'Units Needed', value: fields.unitsNeeded },
+        { label: 'Preferred City', value: fields.preferredCity || '' },
+        { label: 'Move-in Date', value: fields.moveInDate },
+        { label: 'Lease Duration', value: fields.leaseDuration || '' },
+        { label: 'Message', value: fields.message || '' },
+      ];
+
+      html = buildEmail({
+        title: 'Corporate Housing Inquiry',
+        subtitle: `${fields.companyName} · ${fields.unitsNeeded} units needed`,
+        accentColor: '#4a90d9',
+        emoji: '🏢',
+        fields: emailFields,
+      });
+
+      pdfText = buildPDF('Corporate Housing Inquiry', emailFields);
+      pdfName = `corporate-${fields.companyName?.replace(/\s+/g, '-').toLowerCase()}-${Date.now()}.txt`;
+
     } else if (type === 'list-property') {
-      subject = `New Property Listing Request from ${fields.name}`;
-      html = emailWrapper(
-        'New Property Listing Request',
-        '#2d6a4f',
-        row('Owner Name', fields.name, true) +
-        row('Email', `<a href="mailto:${fields.email}" style="color:#2d6a4f;">${fields.email}</a>`) +
-        row('Phone', `<a href="tel:${fields.phone}" style="color:#2d6a4f;">${phone}</a>`) +
-        row('Property Address', fields.propertyAddress) +
-        row('Bedrooms', fields.bedrooms) +
-        row('City', fields.city || 'Not specified') +
-        row('Message', fields.message || 'None')
-      );
+      subject = `🤝 New Partner Request — ${fields.name} (${fields.bedrooms} bed, ${fields.city || 'TX'})`;
+
+      const emailFields = [
+        { label: 'Owner Name', value: fields.name, highlight: true },
+        { label: 'Email', value: fields.email },
+        { label: 'Phone', value: phone },
+        { label: 'Property Address', value: fields.propertyAddress },
+        { label: 'Bedrooms', value: fields.bedrooms },
+        { label: 'City', value: fields.city || '' },
+        { label: 'Message', value: fields.message || '' },
+      ];
+
+      html = buildEmail({
+        title: 'New Partnership Request',
+        subtitle: `${fields.name} wants to partner with LoneStar STR`,
+        accentColor: '#2d9e6b',
+        emoji: '🤝',
+        fields: emailFields,
+      });
+
+      pdfText = buildPDF('Partnership Request', emailFields);
+      pdfName = `partner-${fields.name?.replace(/\s+/g, '-').toLowerCase()}-${Date.now()}.txt`;
     }
 
     const transporter = nodemailer.createTransport({
@@ -161,6 +276,13 @@ export async function POST(req: NextRequest) {
       replyTo: fields.email,
       subject,
       html,
+      attachments: [
+        {
+          filename: pdfName,
+          content: pdfText,
+          contentType: 'text/plain',
+        },
+      ],
     });
 
     return NextResponse.json({ success: true });

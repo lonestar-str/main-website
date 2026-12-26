@@ -860,7 +860,7 @@ export const properties: Property[] = [
     maxGuests: 3,
     propertyType: "house",
     description:
-      "A comfortable home steps from the University of Houston, offering private rooms with attached bathrooms for students and young professionals. All utilities are included — WiFi, electricity, water, and gas — making budgeting simple with one flat monthly payment. Quick access to Downtown Houston, I-45, and TX-288 makes this an ideal base for anyone studying or working in the area.",
+      "A comfortable home steps from the University of Houston, offering private rooms with attached bathrooms for students and young professionals. All utilities are included: WiFi, electricity, water, and gas, making budgeting simple with one flat monthly payment. Quick access to Downtown Houston, I-45, and TX-288 makes this an ideal base for anyone studying or working in the area.",
     locationHighlight: "Minutes from University of Houston · Quick access to Downtown via I-45 & TX-288",
     amenities: ["WiFi", "Kitchen", "Parking", "All Utilities Included", "Air Conditioning", "Private Bathrooms"],
     rentalType: "student",

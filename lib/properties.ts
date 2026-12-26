@@ -865,10 +865,23 @@ export const properties: Property[] = [
     amenities: ["WiFi", "Kitchen", "Parking", "All Utilities Included", "Air Conditioning", "Private Bathrooms"],
     rentalType: "student",
     images: [
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&h=600&fit=crop",
+      "/properties/hgi.jpg",
+      "/properties/hgk.jpg",
+      "/properties/hgb.jpg",
     ],
+    photoCategories: {
+      kitchen: [
+        "/properties/hgk.jpg",
+      ],
+      bathrooms: [
+        "/properties/hgb.jpg",
+      ],
+      interior: [
+        "/properties/hgi.jpg",
+        "/properties/hgi2.jpg",
+        "/properties/hgi3.jpg",
+      ],
+    },
     featured: false,
   },
 

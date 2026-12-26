@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const stats = [
   { number: '14+', label: 'Properties' },
-  { number: '5', label: 'Texas Cities' },
+  { number: '4', label: 'Texas Cities' },
   { number: '24/7', label: 'Support' },
   { number: '50+', label: 'Happy Guests' },
 ];

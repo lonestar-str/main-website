@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 const stats = [
   { number: '14', label: 'Properties Managed' },
-  { number: '5', label: 'Texas Cities' },
-  { number: '2', label: 'Major Platforms' },
+  { number: '4', label: 'Texas Cities' },
+  { number: '3', label: 'Major Platforms' },
   { number: 'Thousands', label: 'of Guests Served' },
 ];
 

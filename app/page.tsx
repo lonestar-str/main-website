@@ -103,7 +103,7 @@ export default function HomePage() {
                 className="mt-5 inline-block rounded-lg px-5 py-2 text-sm font-semibold transition-colors"
                 style={{ backgroundColor: '#1a2b4a', color: '#c9a84c' }}
               >
-                List Your Property
+                Partner with Us
               </div>
             </Link>
 
@@ -228,7 +228,7 @@ export default function HomePage() {
               className="inline-block rounded-md bg-[#1a2b4a] px-8 py-3 text-sm font-bold transition-colors hover:bg-[#243660]"
               style={{ color: '#c9a84c' }}
             >
-              Learn More
+              Partner with Us
             </Link>
           </div>
         </div>
@@ -250,7 +250,7 @@ export default function HomePage() {
           </div>
           <p className="mt-8 text-center text-sm text-gray-500">
             Own a property? We handle everything: listing, guests, maintenance, and income.{' '}
-            <a href="/list-your-property" className="font-semibold text-[#1a2b4a] underline hover:text-[#c9a84c]">Learn more</a>
+            <a href="/list-your-property" className="font-semibold text-[#1a2b4a] underline hover:text-[#c9a84c]">Partner with us</a>
           </p>
         </div>
       </section>

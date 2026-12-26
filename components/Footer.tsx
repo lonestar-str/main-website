@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { Phone, Mail, MessageCircle, Home } from 'lucide-react';
 
 const quickLinks = [
-  { label: 'Properties', href: '/properties' },
+  { label: 'Short-Term Rentals', href: '/properties' },
   { label: 'Corporate Housing', href: '/corporate' },
-  { label: 'List Your Property', href: '/list-your-property' },
+  { label: 'Partner with Us', href: '/list-your-property' },
   { label: 'Contact', href: '/contact' },
 ];
 

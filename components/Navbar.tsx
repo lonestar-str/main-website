@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { Home, Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Properties', href: '/properties' },
+  { label: 'Short-Term Rentals', href: '/properties' },
   { label: 'Corporate Housing', href: '/corporate' },
-  { label: 'List Your Property', href: '/list-your-property' },
+  { label: 'Partner with Us', href: '/list-your-property' },
   { label: 'Contact', href: '/contact' },
 ];
 

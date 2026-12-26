@@ -3,9 +3,9 @@ import { TrendingUp, Zap, Star, CheckCircle } from 'lucide-react';
 import InquiryForm from '@/components/InquiryForm';
 
 export const metadata: Metadata = {
-  title: 'List Your Property | LoneStar STR',
+  title: 'Partner with Us | LoneStar STR',
   description:
-    'Partner with LoneStar STR to list your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
+    'Partner with LoneStar STR to manage your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
 };
 
 const stats = [
@@ -29,7 +29,7 @@ const whyPartner = [
   {
     icon: Star,
     heading: 'Professional Management',
-    body: 'Your property is managed to the same standard as our entire premium portfolio.',
+    body: 'With a CPA on board, we help you maximize financial returns and tax savings on your property income.',
   },
 ];
 
@@ -49,7 +49,7 @@ export default function ListYourPropertyPage() {
       <section className="bg-gradient-to-br from-[#c9a84c] to-[#1a2b4a] py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
-            Partner With Us: List Your Texas Property
+            Partner With Us
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
             Professional management that keeps your property booked, your guests happy, and your

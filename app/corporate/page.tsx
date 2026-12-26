@@ -25,7 +25,7 @@ const benefits = [
   {
     icon: Building,
     heading: 'Multiple Properties',
-    body: 'Accommodate teams of any size across 5 Texas cities with properties in our managed portfolio.',
+    body: 'Accommodate teams of any size across Greater Houston with properties in our managed portfolio.',
   },
   {
     icon: Phone,
@@ -53,7 +53,7 @@ export default function CorporatePage() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
             Flexible, fully furnished accommodations for business travelers and corporate teams
-            across 5 Texas cities. We handle everything so your team can focus on the work.
+            across Greater Houston. We handle everything so your team can focus on the work.
           </p>
           <div className="mt-10">
             <a

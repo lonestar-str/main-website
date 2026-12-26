@@ -29,7 +29,7 @@ function buildPDF(title: string, fields: { label: string; value: string }[]): st
   const line = '─'.repeat(50);
   const rows = fields.map(f => `  ${f.label.padEnd(22)} ${f.value || 'Not provided'}`).join('\n');
   return [
-    'LONESTAR STR',
+    'HOUSTON STR',
     'Premium Short-Term Rental Management',
     line,
     title.toUpperCase(),
@@ -187,7 +187,7 @@ export async function POST(req: NextRequest) {
     let pdfName = '';
 
     if (type === 'property') {
-      subject = `🏠 New Inquiry${fields.propertyName ? ` — ${fields.propertyName}` : ''} from ${fields.name}`;
+      subject = `New Inquiry${fields.propertyName ? ` for ${fields.propertyName}` : ''} from ${fields.name}`;
 
       const emailFields = [
         { label: 'Guest Name', value: fields.name, highlight: true },
@@ -212,7 +212,7 @@ export async function POST(req: NextRequest) {
       pdfName = `inquiry-${fields.name?.replace(/\s+/g, '-').toLowerCase()}-${Date.now()}.txt`;
 
     } else if (type === 'corporate') {
-      subject = `🏢 Corporate Inquiry — ${fields.companyName} (${fields.unitsNeeded} units)`;
+      subject = `Corporate Inquiry from ${fields.companyName} (${fields.unitsNeeded} units)`;
 
       const emailFields = [
         { label: 'Company', value: fields.companyName, highlight: true },
@@ -238,7 +238,7 @@ export async function POST(req: NextRequest) {
       pdfName = `corporate-${fields.companyName?.replace(/\s+/g, '-').toLowerCase()}-${Date.now()}.txt`;
 
     } else if (type === 'list-property') {
-      subject = `🤝 New Partner Request — ${fields.name} (${fields.bedrooms} bed, ${fields.city || 'TX'})`;
+      subject = `New Partner Request from ${fields.name} (${fields.bedrooms} bed, ${fields.city || 'TX'})`;
 
       const emailFields = [
         { label: 'Owner Name', value: fields.name, highlight: true },

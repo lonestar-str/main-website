@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const stats = [
   { number: '14+', label: 'Properties' },
   { number: '5', label: 'Texas Cities' },
-  { number: '3', label: 'Booking Platforms' },
+  { number: '24/7', label: 'Support' },
   { number: '50+', label: 'Happy Guests' },
 ];
 
@@ -210,7 +210,7 @@ export default function HomePage() {
               Own a Property in Texas?
             </h2>
             <p className="mb-8 text-base leading-relaxed text-gray-700">
-              Join our growing portfolio of 13+ managed properties across Greater Houston. We handle
+              Join our growing portfolio of 14+ managed properties across Greater Houston. We handle
               everything: listing, guest communication, and maintenance.
             </p>
             <div className="mb-10 flex flex-wrap justify-center gap-3">

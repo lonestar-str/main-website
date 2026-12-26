@@ -3,7 +3,7 @@ import { properties } from '@/lib/properties';
 import PropertiesClient from './PropertiesClient';
 
 export const metadata = {
-  title: 'Browse All Properties in Houston & Texas | LoneStar STR',
+  title: 'Browse All Properties in Houston & Texas | Houston STR',
   description:
     'Browse 14 short-term rental homes in Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Filter by city and find the perfect property for your stay.',
 };

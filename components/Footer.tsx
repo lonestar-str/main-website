@@ -20,7 +20,7 @@ export default function Footer() {
             <div className="mb-3 flex items-center gap-2">
               <Home className="h-5 w-5 text-[#c9a84c]" aria-hidden="true" />
               <span className="font-display text-xl font-bold text-[#c9a84c]">
-                LoneStar STR
+                Houston STR
               </span>
             </div>
             <p className="text-sm leading-relaxed text-white/70">
@@ -108,7 +108,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="mt-10 border-t border-white/10 pt-6 text-center">
           <p className="text-sm text-white/50">
-            &copy; 2026 LoneStar STR. All rights reserved.
+            &copy; 2026 Houston STR. All rights reserved.
           </p>
         </div>
       </div>

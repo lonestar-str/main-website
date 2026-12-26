@@ -80,10 +80,22 @@ export default function PropertyCard({ property, featured }: PropertyCardProps) 
           </span>
         </div>
 
-        {/* Property type */}
-        <span className="mt-3 inline-block self-start rounded-md bg-[#1a2b4a]/10 px-2.5 py-0.5 text-xs font-medium text-[#1a2b4a]">
-          {typeLabel}
-        </span>
+        {/* Property type + rental type badges */}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <span className="inline-block self-start rounded-md bg-[#1a2b4a]/10 px-2.5 py-0.5 text-xs font-medium text-[#1a2b4a]">
+            {typeLabel}
+          </span>
+          {property.rentalType === 'student' && (
+            <span className="inline-block rounded-md bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+              Student Rental
+            </span>
+          )}
+          {property.rentalType === 'room-only' && (
+            <span className="inline-block rounded-md bg-purple-100 px-2.5 py-0.5 text-xs font-medium text-purple-700">
+              Individual Rooms Only
+            </span>
+          )}
+        </div>
 
         {/* CTA */}
         <div className="mt-auto pt-4">

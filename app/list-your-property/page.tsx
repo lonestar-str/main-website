@@ -3,9 +3,9 @@ import { TrendingUp, Zap, Star, CheckCircle } from 'lucide-react';
 import InquiryForm from '@/components/InquiryForm';
 
 export const metadata: Metadata = {
-  title: 'Partner with Us | LoneStar STR',
+  title: 'Partner with Us | Houston STR',
   description:
-    'Partner with LoneStar STR to manage your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
+    'Partner with Houston STR to manage your Texas property. Professional short-term rental management across Houston, Katy, Rosenberg, Sugar Land, and Fulshear.',
 };
 
 const stats = [

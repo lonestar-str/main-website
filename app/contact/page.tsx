@@ -3,9 +3,9 @@ import { Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import InquiryForm from '@/components/InquiryForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | LoneStar STR',
+  title: 'Contact Us | Houston STR',
   description:
-    'Get in touch with LoneStar STR. We manage short-term rentals across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Call, email, or message us on WhatsApp.',
+    'Get in touch with Houston STR. We manage short-term rentals across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Call, email, or message us on WhatsApp.',
 };
 
 const cities = ['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Fulshear'];

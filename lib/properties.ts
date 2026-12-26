@@ -12,6 +12,7 @@ export interface Property {
   propertyType: "house" | "townhome" | "condo";
   description: string;
   locationHighlight: string;
+  rentalType?: "student" | "room-only" | "full";
   amenities: string[];
   images: string[];
   photoCategories?: {
@@ -848,28 +849,27 @@ export const properties: Property[] = [
   // ── FULSHEAR, TX ─────────────────────────────────────────────────────────────
   {
     id: "prop-013",
-    slug: "silver-thistle-fulshear",
-    name: "Silver Thistle House",
-    address: "Fulshear, TX",
-    city: "Fulshear",
+    slug: "higgins-st-houston",
+    name: "Higgins House",
+    address: "Near University of Houston",
+    city: "Houston",
     state: "TX",
-    zip: "77441",
-    bedrooms: 4,
-    bathrooms: 3,
-    maxGuests: 10,
+    zip: "77033",
+    bedrooms: 3,
+    bathrooms: 2,
+    maxGuests: 3,
     propertyType: "house",
     description:
-      "Experience the charm of Fulshear, one of the fastest-growing communities in the Houston area, in this stunning four-bedroom, three-bathroom home. Up to 10 guests can spread out across thoughtfully designed spaces, from the open kitchen and living room to the private backyard retreat. It is the perfect blend of suburban tranquility and modern comfort.",
-    locationHighlight: "15 mins from LaCenterra at Cinco Ranch · Near Fulshear Town Center",
-    amenities: ["WiFi", "Kitchen", "Parking", "Washer/Dryer", "Air Conditioning", "Backyard"],
+      "A comfortable home steps from the University of Houston, offering private rooms with attached bathrooms for students and young professionals. All utilities are included — WiFi, electricity, water, and gas — making budgeting simple with one flat monthly payment. Quick access to Downtown Houston, I-45, and TX-288 makes this an ideal base for anyone studying or working in the area.",
+    locationHighlight: "Minutes from University of Houston · Quick access to Downtown via I-45 & TX-288",
+    amenities: ["WiFi", "Kitchen", "Parking", "All Utilities Included", "Air Conditioning", "Private Bathrooms"],
+    rentalType: "student",
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&h=600&fit=crop",
     ],
-    airbnbUrl: "#",
-    vrboUrl: "#",
-    featured: true,
+    featured: false,
   },
 
   // ── HOUSTON, TX (Additional) ─────────────────────────────────────────────────
@@ -888,6 +888,7 @@ export const properties: Property[] = [
     description:
       "A beautiful modern home just minutes from the Texas Medical Center and Downtown Houston. This spacious 4-bedroom property features private bathrooms for extra privacy and convenience, modern touches throughout, and a fully equipped kitchen. With convenient Metro bus access and proximity to major universities, it is an ideal choice for professionals, families, or anyone looking for comfortable Houston living.",
     locationHighlight: "Minutes from Texas Medical Center · Near Metro bus stops & Downtown Houston",
+    rentalType: "room-only",
     amenities: ["WiFi", "Kitchen", "Parking", "Washer/Dryer", "Air Conditioning", "Dishwasher", "Private Bathrooms"],
     images: [
       "/properties/yl1.webp",

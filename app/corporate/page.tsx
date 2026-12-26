@@ -6,7 +6,7 @@ import InquiryForm from '@/components/InquiryForm';
 import { properties } from '@/lib/properties';
 
 export const metadata: Metadata = {
-  title: 'Corporate Housing Solutions | LoneStar STR',
+  title: 'Corporate Housing Solutions | Houston STR',
   description:
     'Flexible furnished corporate housing in Houston, Katy, Rosenberg, Sugar Land, and Fulshear. We provide single-point-of-contact property management for business travelers and corporate teams.',
 };

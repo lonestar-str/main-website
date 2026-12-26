@@ -37,7 +37,7 @@ function buildPDF(title: string, fields: { label: string; value: string }[]): st
     line,
     rows,
     line,
-    'LoneStar STR  |  Houston, TX',
+    'Houston STR  |  Houston, TX',
     'Email: aaa110.lofts@gmail.com',
     'Phone: +1 (832) 684-6146',
     line,
@@ -87,7 +87,7 @@ function buildEmail(opts: {
         <!-- TOP BAR -->
         <tr>
           <td style="background:${accentColor};padding:6px 32px;border-radius:8px 8px 0 0;">
-            <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.8);letter-spacing:3px;text-transform:uppercase;">LoneStar STR &nbsp;•&nbsp; New Inquiry</p>
+            <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.8);letter-spacing:3px;text-transform:uppercase;">Houston STR &nbsp;•&nbsp; New Inquiry</p>
           </td>
         </tr>
 
@@ -147,7 +147,7 @@ function buildEmail(opts: {
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td>
-                  <p style="margin:0;font-size:14px;font-weight:700;color:${accentColor};">LoneStar STR</p>
+                  <p style="margin:0;font-size:14px;font-weight:700;color:${accentColor};">Houston STR</p>
                   <p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.5);">Premium Short-Term Rental Management · Houston, TX</p>
                 </td>
                 <td align="right">
@@ -252,7 +252,7 @@ export async function POST(req: NextRequest) {
 
       html = buildEmail({
         title: 'New Partnership Request',
-        subtitle: `${fields.name} wants to partner with LoneStar STR`,
+        subtitle: `${fields.name} wants to partner with Houston STR`,
         accentColor: '#2d9e6b',
         emoji: '🤝',
         fields: emailFields,
@@ -271,7 +271,7 @@ export async function POST(req: NextRequest) {
     });
 
     await transporter.sendMail({
-      from: `"LoneStar STR" <${process.env.GMAIL_USER}>`,
+      from: `"Houston STR" <${process.env.GMAIL_USER}>`,
       to: process.env.GMAIL_USER,
       replyTo: fields.email,
       subject,

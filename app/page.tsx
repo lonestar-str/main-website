@@ -6,9 +6,9 @@ import PropertyCard from '@/components/PropertyCard';
 import { getFeaturedProperties } from '@/lib/properties';
 
 export const metadata: Metadata = {
-  title: 'LoneStar STR | Premium Short-Term Rentals Across Greater Houston',
+  title: 'Houston STR | Premium Short-Term Rentals Across Greater Houston',
   description:
-    'LoneStar STR manages 14+ premium short-term rental properties across Houston, Katy, Rosenberg, Sugar Land, and Fulshear. Find your perfect Texas stay.',
+    'Houston STR manages 14 premium short-term rental properties across Houston, Katy, Rosenberg, Sugar Land and surrounding areas. Contact us directly for the best rates.',
 };
 
 const stats = [
@@ -53,8 +53,21 @@ export default function HomePage() {
       {/* 1. HERO */}
       <HeroSection />
 
-      {/* 2. WHO ARE YOU — 3 clear paths */}
-      <section className="bg-white py-14">
+      {/* 2. GREATER HOUSTON COVERAGE */}
+      <section className="bg-[#1a2b4a] py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-[#c9a84c]">We Cover Greater Houston</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {['Houston', 'Katy', 'Rosenberg', 'Sugar Land', 'Fulshear', 'Tomball', 'The Woodlands', 'Pearland', 'Missouri City', 'Richmond'].map(city => (
+              <span key={city} className="rounded-full border border-white/20 px-4 py-1.5 text-sm font-medium text-white/80 hover:border-[#c9a84c] hover:text-[#c9a84c] transition-colors">
+                {city}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WHO ARE YOU — 3 clear paths */}      <section className="bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-2 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
             What brings you here?
@@ -259,7 +272,7 @@ export default function HomePage() {
       <section className="bg-gray-50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-4 text-center font-display text-3xl font-bold text-[#1a2b4a] sm:text-4xl">
-            Why Contact LoneStar STR Directly?
+            Why Contact Houston STR Directly?
           </h2>
           <p className="mb-10 text-center text-sm text-gray-500 mx-auto max-w-xl">
             We are the team behind every listing. Reach us directly for a personal, faster, and better experience.

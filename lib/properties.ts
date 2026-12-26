@@ -846,7 +846,7 @@ export const properties: Property[] = [
     featured: true,
   },
 
-  // ── FULSHEAR, TX ─────────────────────────────────────────────────────────────
+  // ── HOUSTON, TX (Additional) ────────────────────────────────────────────────
   {
     id: "prop-013",
     slug: "higgins-st-houston",

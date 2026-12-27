@@ -39,7 +39,7 @@ function buildPDF(title: string, fields: { label: string; value: string }[]): st
     line,
     'Houston STR  |  Houston, TX',
     'Email: aaa110.lofts@gmail.com',
-    'Phone: +1 (832) 684-6146',
+    'Phone: +1 (832) 684-6149',
     line,
   ].join('\n');
 }
@@ -151,7 +151,7 @@ function buildEmail(opts: {
                   <p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.5);">Premium Short-Term Rental Management · Houston, TX</p>
                 </td>
                 <td align="right">
-                  <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.5);">📞 (832) 684-6146</p>
+                  <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.5);">📞 (832) 684-6149</p>
                   <p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,0.5);">✉️ aaa110.lofts@gmail.com</p>
                 </td>
               </tr>

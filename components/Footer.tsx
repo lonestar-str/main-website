@@ -74,11 +74,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="tel:+18326846146"
+                  href="tel:+18326846149"
                   className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-[#c9a84c]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[#c9a84c]" />
-                  +1 (832) 684-6146
+                  +1 (832) 684-6149
                 </a>
               </li>
               <li>
@@ -92,7 +92,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/18326846146"
+                  href="https://wa.me/18326846149"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-md border border-[#c9a84c] px-3 py-1.5 text-sm text-[#c9a84c] transition-colors hover:bg-[#c9a84c] hover:text-[#1a2b4a]"

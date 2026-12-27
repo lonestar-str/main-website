@@ -41,10 +41,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Phone</p>
                     <a
-                      href="tel:+18326846146"
+                      href="tel:+18326846149"
                       className="text-sm font-medium text-[#1a2b4a] hover:text-[#c9a84c]"
                     >
-                      +1 (832) 684-6146
+                      +1 (832) 684-6149
                     </a>
                   </div>
                 </li>
@@ -69,13 +69,13 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">WhatsApp</p>
                     <a
-                      href="https://wa.me/18326846146"
+                      href="https://wa.me/18326846149"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-1 inline-flex items-center gap-2 rounded-md bg-green-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-green-600"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      WhatsApp: +1 (832) 684-6146
+                      WhatsApp: +1 (832) 684-6149
                     </a>
                   </div>
                 </li>
